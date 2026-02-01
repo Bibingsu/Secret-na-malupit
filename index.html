@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Will You Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
         /* ======================
            BASE / BACKGROUND
         ======================= */
         body {
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             overflow: hidden;
             display: flex;
@@ -78,21 +79,24 @@
         .content {
             position: relative;
             z-index: 2;
-            padding: 35px 45px;
+            padding: 35px 25px;
             border-radius: 22px;
             background: rgba(255, 255, 255, 0.35);
             backdrop-filter: blur(14px);
             box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+            max-width: 90vw;
         }
 
         img {
-            width: 200px;
+            width: 50vw;
+            max-width: 200px;
             margin-bottom: 15px;
         }
 
         h1 {
             color: #d6336c;
             margin-bottom: 20px;
+            font-size: clamp(18px, 6vw, 28px);
         }
 
         /* ======================
@@ -100,17 +104,21 @@
         ======================= */
         .buttons {
             display: flex;
+            flex-direction: column;
             gap: 15px;
             justify-content: center;
+            align-items: center;
         }
 
         button {
-            padding: 12px 24px;
-            font-size: 18px;
+            padding: 18px 32px;
+            font-size: clamp(18px, 6vw, 26px);
             border: none;
-            border-radius: 14px;
+            border-radius: 18px;
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 60vw;
+            max-width: 250px;
         }
 
         #yesBtn {
@@ -129,7 +137,8 @@
         ======================= */
         #yesGif {
             display: none;
-            width: 300px;
+            width: 60vw;
+            max-width: 300px;
             margin-top: 20px;
         }
     </style>
@@ -143,7 +152,6 @@
     <!-- Main content -->
     <div class="content">
         <img src="pop2_.png" alt="Valentine Image">
-
         <h1 id="question">Will you be my Valentine? 💖</h1>
 
         <div class="buttons" id="buttons">
@@ -163,10 +171,10 @@
         const heartEmojis = ["❤️", "💖", "💕", "💗", "💘", "💝"];
 
         function spawnHeart() {
+            if (heartsContainer.children.length > 30) return; // limit for mobile
             const heart = document.createElement("div");
             heart.className = "heart";
-            heart.innerText =
-                heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
 
             heart.style.left = Math.random() * 100 + "vw";
             heart.style.fontSize = Math.random() * 20 + 15 + "px";
@@ -178,12 +186,13 @@
             setTimeout(() => heart.remove(), duration * 1000);
         }
 
-        setInterval(spawnHeart, 80);
+        setInterval(spawnHeart, 100);
 
         /* SPARKLES */
         const sparkles = document.getElementById("sparkles");
 
         function spawnSparkle() {
+            if (sparkles.children.length > 20) return; // limit for mobile
             const sparkle = document.createElement("div");
             sparkle.className = "sparkle";
 
