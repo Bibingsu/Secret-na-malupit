@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Will You Be My Valentine?</title>
+
+    <style>
+        /* ======================
+           BASE / BACKGROUND
+        ======================= */
+        body {
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+
+            background: linear-gradient(270deg, #ffd6e8, #ffe6eb, #ffc2d1);
+            background-size: 600% 600%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ======================
+           SPARKLES
+        ======================= */
+        .sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: sparkleFloat linear infinite;
+        }
+
+        @keyframes sparkleFloat {
+            from { transform: translateY(0); opacity: 0; }
+            to { transform: translateY(-120vh); opacity: 1; }
+        }
+
+        /* ======================
+           HEARTS
+        ======================= */
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(-120vh); opacity: 0; }
+        }
+
+        /* ======================
+           CONTENT CARD
+        ======================= */
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 35px 45px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+        }
+
+        img {
+            width: 200px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #d6336c;
+            margin-bottom: 20px;
+        }
+
+        /* ======================
+           BUTTONS
+        ======================= */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 6px 15px rgba(255,77,109,0.5);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+        }
+
+        /* ======================
+           GIF AFTER YES
+        ======================= */
+        #yesGif {
+            display: none;
+            width: 300px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background effects -->
+    <div class="sparkles" id="sparkles"></div>
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Main content -->
+    <div class="content">
+        <img src="pop2_.png" alt="Valentine Image">
+
+        <h1 id="question">Will you be my Valentine? 💖</h1>
+
+        <div class="buttons" id="buttons">
+            <button id="yesBtn">Yes 💕</button>
+            <button id="noBtn">No 💔</button>
+        </div>
+
+        <img id="yesGif" src="hbdvince.gif" alt="Happy Gif">
+    </div>
+
+    <!-- ======================
+         JAVASCRIPT
+    ======================= -->
+    <script>
+        /* HEARTS */
+        const heartsContainer = document.getElementById("hearts");
+        const heartEmojis = ["❤️", "💖", "💕", "💗", "💘", "💝"];
+
+        function spawnHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText =
+                heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+            const duration = Math.random() * 4 + 6;
+            heart.style.animationDuration = duration + "s";
+
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        setInterval(spawnHeart, 80);
+
+        /* SPARKLES */
+        const sparkles = document.getElementById("sparkles");
+
+        function spawnSparkle() {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+
+            const size = Math.random() * 6 + 4;
+            sparkle.style.width = size + "px";
+            sparkle.style.height = size + "px";
+
+            sparkle.style.left = Math.random() * 100 + "vw";
+            sparkle.style.bottom = "-20px";
+
+            const duration = Math.random() * 6 + 6;
+            sparkle.style.animationDuration = duration + "s";
+
+            sparkles.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), duration * 1000);
+        }
+
+        setInterval(spawnSparkle, 300);
+
+        /* BUTTON LOGIC */
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const buttons = document.getElementById("buttons");
+        const yesGif = document.getElementById("yesGif");
+        const question = document.getElementById("question");
+
+        let scale = 1;
+
+        noBtn.addEventListener("click", () => {
+            scale += 0.2;
+            yesBtn.style.transform = `scale(${scale})`;
+        });
+
+        yesBtn.addEventListener("click", () => {
+            buttons.style.display = "none";
+            question.innerText = "YAY!!! 💘 I Love Youuu~ :3c";
+            yesGif.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>
